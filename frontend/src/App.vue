@@ -10,7 +10,7 @@
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-slate-400">SQL 编辑器</h3>
             <div class="flex gap-2">
-              <select @change="(e) => { store.sql = SQL_TEMPLATES[+(e.target as HTMLSelectElement).value].sql }" class="text-xs bg-slate-900 border border-slate-600 rounded px-2 py-1 text-slate-300">
+              <select :value="store.selectedTemplateIndex" @change="(e) => store.selectTemplate(+(e.target as HTMLSelectElement).value)" class="text-xs bg-slate-900 border border-slate-600 rounded px-2 py-1 text-slate-300">
                 <option v-for="(t, i) in SQL_TEMPLATES" :key="i" :value="i">{{ t.name }}</option>
               </select>
             </div>
